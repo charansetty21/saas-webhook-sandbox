@@ -3,6 +3,7 @@ import hmac
 import json
 from typing import Any
 
+
 def generate_hmac_signature(payload: dict[str, Any], secret: str) -> str:
     """Generate a production-standard HMAC-SHA256 webhook signature."""
     canonical_json = json.dumps(payload, separators=(",", ":"), sort_keys=True)
